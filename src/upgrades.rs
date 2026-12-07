@@ -10,9 +10,9 @@ use crate::weapon::{FireTimer, WeaponStats, BASE_COOLDOWN};
 const BASE_COST: u32 = 15;
 const MAX_LEVEL: u32 = 5;
 
-const SPEED_STEP: f32 = 25.0;
-const DAMAGE_STEP: f32 = 5.0;
-const FIRE_RATE_FACTOR: f32 = 0.85; // chaque niveau : cooldown x 0.85
+const SPEED_STEP: f32 = 150.0;
+const DAMAGE_STEP: f32 = 10.0;
+const FIRE_RATE_FACTOR: f32 = 0.75; // chaque niveau : cooldown x 0.85
 
 pub struct UpgradesPlugin;
 

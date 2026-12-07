@@ -15,7 +15,7 @@ pub struct SharedStats(pub Arc<Mutex<GameStats>>);
 
 pub fn record_kill(stats: &SharedStats) -> Result<(), GameError> {
     let mut guard = stats.0.lock().map_err(|_| GameError::LockPoisoned)?;
-    guard.kills += 1;
+    guard.kills += 100;
     Ok(())
 }
 

@@ -3,6 +3,7 @@ use bevy::prelude::*;
 use crate::components::{Health, Player};
 use crate::concurrency::stats::SharedStats;
 use crate::state::GameState;
+use crate::upgrades::{UpgradeKind, UpgradeLevels};
 
 pub struct UiPlugin;
 
@@ -33,16 +34,25 @@ fn setup_hud(mut commands: Commands) {
 fn update_hud(
     player: Query<&Health, With<Player>>,
     stats: Res<SharedStats>,
+    levels: Res<UpgradeLevels>,
     mut text: Query<&mut Text, With<HudText>>,
 ) {
     let (Ok(hp), Ok(mut text)) = (player.single(), text.single_mut()) else {
         return;
     };
-    let kills = match stats.0.lock() {
-    Ok(stats) => stats.kills,
-    Err(_) => 0,
-};
-    text.0 = format!("PV : {:.0}   Kills : {kills}", hp.0.max(0.0));
+    let (kills, money) = stats
+        .0
+        .lock()
+        .map(|s| (s.kills, s.money()))
+        .unwrap_or((0, 0));
+    text.0 = format!(
+        "PV : {:.0}   Kills : {kills}   Argent : {money}\n\
+         [1] Vitesse ({})   [2] Degats ({})   [3] Cadence ({})",
+        hp.0.max(0.0),
+        levels.cost_label(UpgradeKind::Speed),
+        levels.cost_label(UpgradeKind::Damage),
+        levels.cost_label(UpgradeKind::FireRate),
+    );
 }
 
 fn show_game_over(mut commands: Commands) {

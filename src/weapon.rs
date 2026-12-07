@@ -3,8 +3,11 @@ use bevy::prelude::*;
 use crate::components::{Enemy, Player, Projectile, Radius, Velocity};
 use crate::state::GameState;
 
+pub const BASE_COOLDOWN: f32 = 0.7;
+
 pub struct WeaponPlugin;
 
+/// Caractéristiques de l'unique arme (modifiées par les upgrades).
 #[derive(Resource)]
 pub struct WeaponStats {
     pub damage: f32,
@@ -12,7 +15,7 @@ pub struct WeaponStats {
 }
 
 #[derive(Resource)]
-struct FireTimer(Timer);
+pub struct FireTimer(pub Timer);
 
 impl Plugin for WeaponPlugin {
     fn build(&self, app: &mut App) {
@@ -20,7 +23,10 @@ impl Plugin for WeaponPlugin {
             damage: 10.0,
             projectile_speed: 450.0,
         })
-        .insert_resource(FireTimer(Timer::from_seconds(0.7, TimerMode::Repeating)))
+        .insert_resource(FireTimer(Timer::from_seconds(
+            BASE_COOLDOWN,
+            TimerMode::Repeating,
+        )))
         .add_systems(
             Update,
             (auto_fire, move_projectiles, expire_projectiles)
@@ -29,6 +35,7 @@ impl Plugin for WeaponPlugin {
     }
 }
 
+/// Tire sur l'ennemi le plus proche à intervalle régulier.
 fn auto_fire(
     mut commands: Commands,
     time: Res<Time>,

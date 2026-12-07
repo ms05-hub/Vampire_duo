@@ -7,11 +7,12 @@ mod player;
 mod state;
 mod ui;
 mod weapon;
+mod upgrades;
 
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
-
+use upgrades::UpgradesPlugin;
 use bevy::prelude::*;
 
 use collision::CollisionPlugin;
@@ -51,6 +52,7 @@ fn run() -> Result<(), GameError> {
             CollisionPlugin,
             UiPlugin,
             ConcurrencyPlugin,
+            UpgradesPlugin,
         ));
     // Bloque jusqu'à la fermeture de la fenêtre.
     let _ = app.run();

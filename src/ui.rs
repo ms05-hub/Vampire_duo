@@ -38,7 +38,10 @@ fn update_hud(
     let (Ok(hp), Ok(mut text)) = (player.single(), text.single_mut()) else {
         return;
     };
-    let kills = stats.0.lock().map(|s| s.kills).unwrap_or(0);
+    let kills = match stats.0.lock() {
+    Ok(stats) => stats.kills,
+    Err(_) => 0,
+};
     text.0 = format!("PV : {:.0}   Kills : {kills}", hp.0.max(0.0));
 }
 

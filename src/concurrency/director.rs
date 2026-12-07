@@ -1,5 +1,3 @@
-//! Thread "Director" : décide du rythme et de la force des ennemis,
-//! indépendamment du framerate. Communication par canal (mpsc).
 use std::f32::consts::TAU;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{self, Receiver, TrySendError};
@@ -17,7 +15,6 @@ pub struct SpawnCmd {
 }
 
 pub fn start(stop: Arc<AtomicBool>) -> Result<(Receiver<SpawnCmd>, JoinHandle<()>), GameError> {
-    // Canal borné : si le jeu est en pause, on jette les ordres au lieu de saturer la mémoire.
     let (tx, rx) = mpsc::sync_channel(64);
 
     let handle = thread::Builder::new()
@@ -32,7 +29,7 @@ pub fn start(stop: Arc<AtomicBool>) -> Result<(Receiver<SpawnCmd>, JoinHandle<()
                     health: 10.0 + t * 0.2,
                 };
                 if let Err(TrySendError::Disconnected(_)) = tx.try_send(cmd) {
-                    break; // le jeu a fermé le canal
+                    break; 
                 }
                 let delay = (0.8 - t * 0.005).max(0.05);
                 thread::sleep(Duration::from_secs_f32(delay));

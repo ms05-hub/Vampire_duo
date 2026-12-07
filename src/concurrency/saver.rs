@@ -1,4 +1,3 @@
-//! Thread de sauvegarde : l'I/O disque ne doit jamais bloquer la boucle de jeu.
 use std::path::PathBuf;
 use std::sync::mpsc::{self, Sender};
 use std::thread::{self, JoinHandle};

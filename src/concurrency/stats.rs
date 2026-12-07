@@ -1,4 +1,3 @@
-//! Statistiques partagées entre threads : `Arc<Mutex<_>>`.
 use std::sync::{Arc, Mutex};
 
 use bevy::prelude::*;

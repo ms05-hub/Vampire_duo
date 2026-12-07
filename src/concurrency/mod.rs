@@ -1,4 +1,3 @@
-//! Tout le code multi-thread du projet vit ici.
 pub mod director;
 pub mod saver;
 pub mod stats;
@@ -13,7 +12,6 @@ use director::SpawnCmd;
 use saver::SaveCmd;
 use stats::SharedStats;
 
-/// `Receiver` n'est pas `Sync` : on l'enveloppe dans un `Mutex` pour en faire une ressource Bevy.
 #[derive(Resource)]
 pub struct SpawnRx(pub Mutex<Receiver<SpawnCmd>>);
 

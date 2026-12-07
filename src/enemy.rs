@@ -15,7 +15,6 @@ impl Plugin for EnemyPlugin {
     }
 }
 
-/// Lit les ordres du thread Director et crée les ennemis.
 fn apply_spawn_cmds(
     mut commands: Commands,
     asset_server: Res<AssetServer>,
@@ -36,7 +35,7 @@ fn apply_spawn_cmds(
             Enemy,
             Health(cmd.health),
             Speed(80.0),
-            Radius(ENEMY_SIZE), // à ajuster à la taille affichée
+            Radius(ENEMY_SIZE), 
             Sprite {
                 image: image.clone(),
                 custom_size: Some(Vec2::splat(ENEMY_SIZE)),

@@ -7,7 +7,6 @@ mod player;
 mod state;
 mod ui;
 mod weapon;
-mod xp;
 
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -25,7 +24,6 @@ use player::PlayerPlugin;
 use state::GameState;
 use ui::UiPlugin;
 use weapon::WeaponPlugin;
-use xp::XpPlugin;
 
 fn main() {
     if let Err(e) = run() {
@@ -51,7 +49,6 @@ fn run() -> Result<(), GameError> {
             EnemyPlugin,
             WeaponPlugin,
             CollisionPlugin,
-            XpPlugin,
             UiPlugin,
             ConcurrencyPlugin,
         ));

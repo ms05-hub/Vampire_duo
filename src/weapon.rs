@@ -5,7 +5,6 @@ use crate::state::GameState;
 
 pub struct WeaponPlugin;
 
-/// Caractéristiques de l'unique arme (modifiées par les upgrades). 123
 #[derive(Resource)]
 pub struct WeaponStats {
     pub damage: f32,
@@ -30,7 +29,6 @@ impl Plugin for WeaponPlugin {
     }
 }
 
-/// Tire sur l'ennemi le plus proche à intervalle régulier.
 fn auto_fire(
     mut commands: Commands,
     time: Res<Time>,

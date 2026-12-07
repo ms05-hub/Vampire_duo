@@ -7,7 +7,6 @@ edition = "2021"
 bevy = "0.16"
 rand = "0.9"
 
-# Compilation rapide en dev (le code du jeu est peu optimisé, les dépendances beaucoup)
 [profile.dev]
 opt-level = 1
 [profile.dev.package."*"]

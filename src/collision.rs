@@ -6,7 +6,6 @@ use crate::state::GameState;
 
 pub struct CollisionPlugin;
 
-/// Dégâts par seconde infligés par un ennemi au contact.
 const CONTACT_DPS: f32 = 10.0;
 
 impl Plugin for CollisionPlugin {
@@ -24,7 +23,6 @@ fn projectile_hits(
     projectiles: Query<(Entity, &Transform, &Radius, &Projectile)>,
     mut enemies: Query<(Entity, &Transform, &Radius, &mut Health), With<Enemy>>,
 ) {
-    // Double boucle : suffisant pour quelques centaines d'entités.
     for (p_entity, p_tf, p_r, proj) in &projectiles {
         for (e_entity, e_tf, e_r, mut hp) in &mut enemies {
             if hp.0 <= 0.0 {

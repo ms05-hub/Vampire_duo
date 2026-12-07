@@ -23,10 +23,10 @@ fn setup(mut commands: Commands, asset_server: Res<AssetServer>) {
         Player,
         Health(100.0),
         Speed(220.0),
-        Radius(16.0), // à ajuster à la taille affichée
+        Radius(16.0), 
         Sprite {
             image: asset_server.load("player.png"),
-            custom_size: Some(Vec2::splat(48.0)), // taille à l'écran
+            custom_size: Some(Vec2::splat(48.0)), 
             ..default()
         },
         Transform::from_xyz(0.0, 0.0, 1.0),

@@ -12,7 +12,7 @@ const MAX_LEVEL: u32 = 5;
 
 const SPEED_STEP: f32 = 150.0;
 const DAMAGE_STEP: f32 = 10.0;
-const FIRE_RATE_FACTOR: f32 = 0.75; // chaque niveau : cooldown x 0.85
+const FIRE_RATE_FACTOR: f32 = 0.75; 
 
 pub struct UpgradesPlugin;
 
@@ -48,7 +48,7 @@ impl UpgradeLevels {
         }
     }
 
-    /// Texte du prix pour l'interface ("15", "30"... ou "MAX").
+    
     pub fn cost_label(&self, kind: UpgradeKind) -> String {
         let level = self.level(kind);
         if level >= MAX_LEVEL {
@@ -59,7 +59,6 @@ impl UpgradeLevels {
     }
 }
 
-/// Niveau 0 -> 15, niveau 1 -> 30, niveau 2 -> 45...
 fn cost_for(level: u32) -> u32 {
     BASE_COST * (level + 1)
 }
@@ -96,7 +95,7 @@ fn buy_upgrades(
 
     match try_spend(&stats, cost_for(level)) {
         Ok(true) => {}
-        Ok(false) => return, // pas assez d'argent
+        Ok(false) => return, 
         Err(e) => {
             warn!("achat impossible : {e}");
             return;

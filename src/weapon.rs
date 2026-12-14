@@ -7,7 +7,6 @@ pub const BASE_COOLDOWN: f32 = 0.7;
 
 pub struct WeaponPlugin;
 
-/// Caractéristiques de l'unique arme (modifiées par les upgrades).
 #[derive(Resource)]
 pub struct WeaponStats {
     pub damage: f32,
@@ -35,7 +34,6 @@ impl Plugin for WeaponPlugin {
     }
 }
 
-/// Tire sur l'ennemi le plus proche à intervalle régulier.
 fn auto_fire(
     mut commands: Commands,
     time: Res<Time>,

@@ -54,10 +54,8 @@ fn run() -> Result<(), GameError> {
             ConcurrencyPlugin,
             UpgradesPlugin,
         ));
-    // Bloque jusqu'à la fermeture de la fenêtre.
     let _ = app.run();
 
-    // Arrêt propre des threads.
     stop.store(true, Ordering::Relaxed);
     save_tx.send(SaveCmd::Quit).map_err(|_| GameError::ChannelClosed)?;
     director_handle.join().map_err(|_| GameError::ThreadPanicked)?;
